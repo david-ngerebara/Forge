@@ -1,0 +1,492 @@
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #f5f8fc;
+  font: 800 2.35rem/0.9 var(--font-display);
+  letter-spacing: -0.025em;
+}
+.brand-symbol {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 3px;
+  transform: skewX(-17deg);
+}
+.brand-symbol i {
+  width: 25px;
+  height: 5px;
+  background: var(--lime);
+  display: block;
+}
+.brand-symbol i:nth-child(2) {
+  width: 18px;
+}
+.brand-symbol i:nth-child(3) {
+  width: 9px;
+}
+.outline-action,
+.solid-action {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.62rem 1.25rem;
+  font: 700 0.98rem/1.2 var(--font-body);
+  border-radius: 4px;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.outline-action {
+  border: 1px solid #6b7f96;
+  color: #f1f6fb;
+}
+.outline-action:hover {
+  background: #213751;
+  border-color: #b5c9dc;
+}
+.solid-action {
+  background: var(--lime);
+  color: #102030;
+  min-height: 48px;
+  padding-inline: 1.5rem;
+}
+.solid-action:hover {
+  background: #e0ffa1;
+}
+.skip-link {
+  position: fixed;
+  top: 0;
+  left: 1rem;
+  transform: translateY(-150%);
+  padding: 1rem;
+  z-index: 100;
+  background: var(--lime);
+  color: #071629;
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+.app-frame {
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: clamp(12rem, 15vw, 16rem) minmax(0, 1fr);
+}
+.workspace-sidebar {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  background: #09182b;
+  border-right: 1px solid #32455d;
+  padding: 2.1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+}
+.workspace-sidebar > .brand {
+  margin-left: 0.75rem;
+  margin-bottom: 3.4rem;
+}
+.workspace-sidebar nav {
+  display: grid;
+  gap: 0.35rem;
+}
+.section-link {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 46px;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: #adbed1;
+  border-radius: 4px;
+}
+.section-link:hover {
+  color: white;
+  background: #152a43;
+}
+.workspace-sidebar .selected {
+  background: #223950;
+  color: var(--lime);
+  box-shadow: inset 3px 0 var(--lime);
+}
+.workspace-sidebar .account-links {
+  margin-top: auto;
+  padding-top: 1.35rem;
+  border-top: 1px solid #304359;
+}
+.workspace-body {
+  width: min(100%, 90rem);
+  min-width: 0;
+  margin-inline: auto;
+  padding: 0 clamp(1.5rem, 3.4vw, 4.25rem);
+}
+.workspace-toolbar {
+  min-height: 4.65rem;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  border-bottom: 1px solid #34475c;
+}
+.workspace-toolbar time {
+  font-size: 0.8rem;
+  font-weight: 650;
+  color: #aebfd2;
+  letter-spacing: 0.045em;
+}
+.mobile-brand,
+.mobile-profile,
+.mobile-navigation {
+  display: none;
+}
+.workspace-main {
+  width: 100%;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 2.4vw, 2.6rem) 0 4rem;
+  min-width: 0;
+  outline: none;
+}
+.workspace-main h1,
+.journal-heading h1,
+.onboarding-intro h1 {
+  font: 800 clamp(3rem, 5vw, 5.2rem) / 0.98 var(--font-display);
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+}
+.workspace-main h1 + p {
+  margin-top: 0.55rem;
+  font-size: 1rem;
+}
+.workspace-main :is(.bg-card, .forge-hero).rounded-2xl,
+.workspace-main :is(.bg-card, .forge-hero).rounded-3xl,
+.active-session .bg-card.rounded-2xl {
+  border-radius: 6px;
+}
+.workspace-main > div > h1,
+.workspace-main > div > header {
+  margin-bottom: 1rem;
+}
+.active-session {
+  max-width: 55rem;
+  margin: auto;
+  padding: 1.5rem clamp(1rem, 4vw, 2.5rem) 3rem;
+}
+.forge-tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 0.25rem;
+  padding: 0.35rem 0;
+  border-block: 1px solid hsl(var(--border));
+}
+.forge-tabs button {
+  border-radius: 3px;
+  min-height: 42px;
+  padding-inline: clamp(0.55rem, 1.3vw, 1.35rem);
+}
+.forge-tab-active {
+  color: var(--navy);
+  background: var(--ice);
+}
+.forge-hero,
+.library-empty {
+  border: 1px solid #405875;
+  background: #173250;
+}
+.forge-eyebrow,
+.forge-chip {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+.forge-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.65rem;
+  background: #233e59;
+  color: #c1deff;
+  border: 1px solid #48627c;
+  border-radius: 3px;
+}
+.forge-chip-success,
+.forge-done {
+  color: #b9f3d7;
+  background: #173e39;
+}
+.forge-well {
+  padding: 1rem;
+  background: #10263c;
+  border-left: 3px solid var(--ice);
+}
+.forge-orb {
+  color: var(--ice);
+}
+.forge-warn {
+  background: #3a3225;
+  border: 1px solid #846b43;
+}
+.forge-overlay {
+  z-index: 2147483000;
+  background: rgb(4 13 24 / 78%);
+}
+.not-found {
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 1.5rem;
+  max-width: 40rem;
+  margin: auto;
+  padding: 2rem;
+}
+.not-found .brand {
+  margin-bottom: 2rem;
+}
+.journal {
+  display: grid;
+  gap: 1.05rem;
+}
+.journal-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.journal-heading > div > p {
+  color: #b9c9d9;
+  margin-bottom: 0.45rem;
+}
+.journal-lead {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 1rem;
+}
+.session-cover {
+  min-height: clamp(16rem, 25vw, 23rem);
+  padding: clamp(1.4rem, 2.5vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  position: relative;
+  isolation: isolate;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #132b45;
+}
+.session-cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(6, 19, 35, 0.92),
+      rgba(8, 22, 41, 0.76) 48%,
+      rgba(5, 19, 37, 0.22)
+    ),
+    url('/images/track-training.jpg') center 34% / cover;
+}
+.session-cover h2 {
+  font: 800 clamp(2.3rem, 3.8vw, 4.45rem) / 0.98 var(--font-display);
+  text-transform: uppercase;
+}
+.session-cover p:not(.section-label) {
+  margin: 0.65rem 0 1.1rem;
+  color: #d5dfeb;
+  line-height: 1.5;
+}
+.coach-brief {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.2rem;
+  background: #183856;
+  padding: clamp(1.25rem, 2.2vw, 2rem);
+  border-top: 3px solid var(--ice);
+  border-radius: 4px;
+}
+.coach-brief > p:nth-child(2) {
+  line-height: 1.6;
+}
+.coach-brief button {
+  width: fit-content;
+  color: var(--ice);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.journal-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.journal-metrics > div {
+  min-width: 0;
+}
+.recipe-grid,
+.exercise-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+}
+.library-empty {
+  border-style: dashed;
+  border-radius: 6px;
+}
+.nutrition-overview {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.nutrition-overview > :nth-child(3) {
+  grid-column: 1/-1;
+}
+.nutrition-overview > .grid {
+  grid-template-columns: 1fr;
+}
+.training-empty {
+  border-top: 3px solid var(--ice);
+}
+.coach-workspace {
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - 10rem);
+  min-height: 25rem;
+}
+.coach-start {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 1rem;
+}
+.coach-start h2 {
+  font: 800 clamp(2.3rem, 4vw, 4rem) / 1 var(--font-display);
+  text-transform: uppercase;
+}
+.coach-prompts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+  max-width: 42rem;
+  width: 100%;
+}
+.onboarding-content,
+.onboarding-actions {
+  max-width: 42rem;
+}
+.onboarding-intro {
+  text-align: left;
+}
+.onboarding-intro > p {
+  margin-left: 0;
+  max-width: 32rem;
+}
+@media (max-width: 860px) {
+  .app-frame {
+    display: block;
+  }
+  .workspace-sidebar {
+    display: none;
+  }
+  .workspace-body {
+    padding: 0 clamp(1rem, 4vw, 2rem);
+  }
+  .workspace-toolbar {
+    min-height: 3.75rem;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .workspace-toolbar time {
+    margin-left: auto;
+    font-size: 0.75rem;
+  }
+  .mobile-brand,
+  .mobile-profile {
+    display: inline-flex;
+    align-items: center;
+  }
+  .mobile-brand .brand {
+    font-size: 1.75rem;
+  }
+  .mobile-brand .brand-symbol {
+    scale: 0.8;
+  }
+  .mobile-profile {
+    padding: 0.45rem;
+    border: 1px solid #41546a;
+    border-radius: 4px;
+  }
+  .workspace-main {
+    padding: 1.5rem 0 calc(6.25rem + env(safe-area-inset-bottom));
+  }
+  .mobile-navigation {
+    position: fixed;
+    z-index: 40;
+    display: flex;
+    bottom: 0;
+    inset-inline: 0;
+    border-top: 1px solid #3d5169;
+    background: #0a192d;
+    justify-content: space-evenly;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .mobile-navigation .section-link {
+    min-width: 0;
+    flex: 1;
+    border-radius: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.2rem;
+    padding: 0.6rem 0.1rem;
+    min-height: 58px;
+    font-size: 0.75rem;
+  }
+  .mobile-navigation .selected {
+    color: var(--lime);
+    box-shadow: inset 0 3px var(--lime);
+  }
+  .coach-workspace {
+    height: calc(100dvh - 10rem - env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 620px) {
+  .journal-lead,
+  .nutrition-overview {
+    grid-template-columns: 1fr;
+  }
+  .nutrition-overview > .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .journal-metrics {
+    grid-template-columns: 1fr;
+  }
+  .session-cover {
+    min-height: 15rem;
+  }
+  .journal-heading .outline-action {
+    font-size: 0.82rem;
+    padding-inline: 0.7rem;
+  }
+  .recipe-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+  .forge-tabs {
+    overflow-x: auto;
+  }
+  .coach-prompts {
+    gap: 0.4rem;
+  }
+  .coach-start {
+    padding-inline: 0;
+  }
+}

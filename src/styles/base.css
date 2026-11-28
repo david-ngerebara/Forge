@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'DM Sans';
+  src: url('/fonts/dm-sans-variable.woff2') format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('/fonts/barlow-condensed-800.woff2') format('woff2');
+  font-weight: 800;
+  font-display: swap;
+}
+@layer base {
+  :root,
+  .dark {
+    color-scheme: dark;
+    --background: 214 51% 12%;
+    --foreground: 208 38% 96%;
+    --card: 214 44% 17%;
+    --card-foreground: 208 38% 96%;
+    --popover: 215 47% 15%;
+    --popover-foreground: 208 38% 96%;
+    --primary: 209 97% 78%;
+    --primary-foreground: 217 61% 12%;
+    --secondary: 216 39% 23%;
+    --secondary-foreground: 210 45% 94%;
+    --muted: 215 38% 21%;
+    --muted-foreground: 213 25% 74%;
+    --accent: 215 52% 25%;
+    --accent-foreground: 208 100% 87%;
+    --destructive: 354 75% 63%;
+    --destructive-foreground: 220 54% 9%;
+    --border: 214 33% 30%;
+    --input: 214 30% 37%;
+    --ring: 209 97% 78%;
+    --chart-1: 209 97% 78%;
+    --chart-2: 75 84% 71%;
+    --chart-3: 196 66% 57%;
+    --chart-4: 242 75% 80%;
+    --chart-5: 34 93% 68%;
+    --ink: var(--foreground);
+    --ember: var(--primary);
+    --radius: 0.45rem;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+    --font-heading: var(--font-body);
+    --font-display: 'Barlow Condensed', Impact, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+    --lime: #d0f580;
+    --ice: #9acbff;
+    --navy: #0c1c32;
+  }
+  * {
+    @apply border-border;
+  }
+  html {
+    min-width: 280px;
+    background: var(--navy);
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    margin: 0;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading;
+    letter-spacing: -0.035em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ice);
+    outline-offset: 4px;
+  }
+  ::selection {
+    color: #071629;
+    background: var(--ice);
+  }
+  button,
+  a {
+    touch-action: manipulation;
+  }
+}
+@layer utilities {
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .glass {
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

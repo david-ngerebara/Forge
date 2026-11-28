@@ -36,6 +36,20 @@ I also integrated the **OpenAI API** to power the AI coach, workout personalizat
 
 One thing I wanted to be careful about was not using AI for absolutely everything. Important calculations, such as recipe scaling, macro calculations, and workout progression, are handled by application logic rather than relying on an AI-generated answer. This makes those calculations more predictable.
 
+### Finding the frontend code
+
+The React app is organized by the part of Forge you want to change.
+
+| Directory | What lives here |
+| --- | --- |
+| `src/app/` | Routes, the signed-in navigation shell, and the missing-page view |
+| `src/features/welcome/` | The public landing page and interactive feature previews |
+| `src/features/authentication/` and `src/features/onboarding/` | Registration, sign-in, password recovery, and first-time profile setup |
+| Other folders under `src/features/` | Each feature’s screens, components, and related logic |
+| `src/components/` | Shared branding, progress indicators, and reusable UI controls |
+| `src/services/` and `src/styles/` | Supabase and query clients, design tokens, and application-wide layout styles |
+| `supabase/functions/` | The production Edge Functions and their shared OpenAI client |
+
 ### Configuring OpenAI
 
 Set `LLM_API_KEY` to an OpenAI API key in the Forge Supabase project's Edge Function secrets. Forge uses `https://api.openai.com/v1` and `gpt-4o` by default. The optional secrets `LLM_BASE_URL` and `LLM_MODEL` override those defaults. Choose a Chat Completions model with Structured Outputs support.

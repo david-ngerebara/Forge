@@ -8,15 +8,14 @@
 //      groups you've trained least recently.
 //   2. For each muscle group in that split it draws a RANDOM sample of exercises from the bank,
 //      skipping anything from your last few workouts and anything in `exclude_exercises`.
-//   3. Gemini may only choose from that sampled list (names must match exactly). Anything it
+//   3. The model may only choose from that sampled list (names must match exactly). Anything it
 //      returns that isn't in the bank is discarded, and gaps are filled from the sample.
-//   4. If Gemini fails, a bank-only fallback still builds a varied workout.
+//   4. If the AI request fails, a bank-only fallback still builds a varied workout.
 //
 // Request : { exclude_exercises?: string[], profile?: object }
 // Response: { workout }  or  { error }   (errors are returned with HTTP 200 so the app can show the message)
-//
-// Secrets: GEMINI_API_KEY (required for AI mode). Optional: GEMINI_MODEL (default gemini-2.5-flash).
 
+import { requestChatCompletion } from '../_shared/openai.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
 const CORS = {
@@ -127,31 +126,6 @@ function startingWeight(equipment: unknown, metric: boolean, scale: number): num
   return Math.max(5, Math.round((kg * 2.205) / 5) * 5);
 }
 
-// ---------- Gemini ----------
-async function callGemini(system: string, prompt: string): Promise<string> {
-  const apiKey = Deno.env.get('GEMINI_API_KEY') ?? Deno.env.get('GOOGLE_API_KEY');
-  if (!apiKey) throw new Error('GEMINI_API_KEY is not set');
-  const model = Deno.env.get('GEMINI_MODEL') ?? 'gemini-2.5-flash';
-  const ctl = new AbortController();
-  const timer = setTimeout(() => ctl.abort(), 40000);
-  try {
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-      method: 'POST',
-      signal: ctl.signal,
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: system }] },
-        contents: [{ role: 'user', parts: [{ text: prompt }] }],
-        generationConfig: { temperature: 1, responseMimeType: 'application/json', maxOutputTokens: 8192 },
-      }),
-    });
-    if (!res.ok) throw new Error(`Gemini ${res.status}: ${(await res.text()).slice(0, 200)}`);
-    const data = await res.json();
-    return (data?.candidates?.[0]?.content?.parts ?? []).map((p: any) => p.text ?? '').join('');
-  } finally {
-    clearTimeout(timer);
-  }
-}
 function parseJson(text: string): any {
   const t = text.replace(/```json|```/g, '').trim();
   try { return JSON.parse(t); } catch { /* try to find the object */ }
@@ -235,7 +209,7 @@ export async function handler(req: Request): Promise<Response> {
     }
     if (pool.length < slots.length) return reply({ error: 'Not enough exercises in your bank for this split.' });
 
-    // 4) Ask Gemini to choose from the pool (with a bank-only fallback)
+    // 4) Ask the model to choose from the pool (with a bank-only fallback)
     let aiPlan: any = null;
     let source: 'ai' | 'fallback' = 'fallback';
     try {
@@ -266,7 +240,14 @@ Rules:
 
 Return JSON:
 {"name":"short creative title, 2-4 words","ai_explanation":"2-3 plain sentences on why this session today","exercises":[{"exercise_name":"...","target_sets":3,"target_reps_min":8,"target_reps_max":12,"target_weight":0,"rir_target":2,"rest_sec":90,"progression_note":"one short line"}]}`;
-      aiPlan = parseJson(await callGemini(system, prompt));
+      const content = await requestChatCompletion({
+        messages: [{ role: 'system', content: system }, { role: 'user', content: prompt }],
+        response_format: { type: 'json_object' },
+        max_completion_tokens: 8192,
+      }, { signal: AbortSignal.timeout(40_000) });
+      const plan = parseJson(content);
+      if (!Array.isArray(plan?.exercises)) throw new Error('AI returned no exercise list');
+      aiPlan = plan;
       source = 'ai';
     } catch (e) {
       console.error('generate-workout: AI step failed, using bank fallback:', e instanceof Error ? e.message : e);

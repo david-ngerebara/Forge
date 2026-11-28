@@ -32,15 +32,21 @@ The main idea is to help answer one question:
 
 I built Forge with **React** on the frontend and a **Node.js REST API** on the backend. I used **Supabase and PostgreSQL** to manage application data, including user profiles, workouts, recipes, meal plans, food logs, recovery records, and AI conversations.
 
-I also integrated the **Grok and Gemini APIs** to power the AI coach, workout personalization, meal suggestions, and other natural-language features.
+I also integrated the **OpenAI API** to power the AI coach, workout personalization, meal suggestions, and other natural-language features.
 
 One thing I wanted to be careful about was not using AI for absolutely everything. Important calculations, such as recipe scaling, macro calculations, and workout progression, are handled by application logic rather than relying on an AI-generated answer. This makes those calculations more predictable.
+
+### Configuring OpenAI
+
+Set `LLM_API_KEY` to an OpenAI API key in the Forge Supabase project's Edge Function secrets. Forge uses `https://api.openai.com/v1` and `gpt-4o` by default. The optional secrets `LLM_BASE_URL` and `LLM_MODEL` override those defaults. Choose a Chat Completions model with Structured Outputs support.
+
+Deploy all six functions that use the shared client to the Forge Supabase project: `ai-coach-chat`, `explain-exercise`, `generate-meal-plan`, `generate-workout`, `get-coach-insight`, and `import-recipe`.
 
 ## Challenges I ran into
 
 One of my biggest challenges was keeping the AI features available when an API provider wasn't working as expected.
 
-My initial Grok integration relied on free usage credits, which eventually ran out. Instead of allowing the AI features to stop working, I integrated Gemini and developed a fallback system that can switch providers when one becomes unavailable. I also added logic to switch between Gemini models when one is experiencing high demand.
+My initial Grok integration relied on free usage credits, which eventually ran out. I later used Gemini, and Forge now runs on OpenAI. Forge retries temporary API errors. If the default OpenAI model stays busy or is unavailable, Forge tries `gpt-6-luna`. The workout generator can also build a session directly from the exercise bank when the AI request fails.
 
 This was an important lesson for me: connecting an AI API is relatively straightforward, but making an application dependable when external services have limitations is a different challenge.
 

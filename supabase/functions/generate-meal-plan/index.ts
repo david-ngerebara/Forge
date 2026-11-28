@@ -89,7 +89,7 @@ ${buildIdeasPrompt(recent)}`;
           items: {
             type: "object",
             properties: {
-              meal_type: { type: "string" }, description: { type: "string" }, recipe_title: { type: "string" },
+              meal_type: { type: "string" }, description: { type: "string" }, recipe_title: { type: ["string", "null"] },
               calories: { type: "number" }, protein: { type: "number" }
             }
           }

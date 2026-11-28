@@ -72,7 +72,7 @@ Return JSON:
         },
         nutrition_estimated: { type: "boolean" },
         dietary_tags: { type: "array", items: { type: "string" } },
-        allergy_warning: { type: "string" }
+        allergy_warning: { type: ["string", "null"] }
       }
     });
 
